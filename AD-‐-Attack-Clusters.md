@@ -173,23 +173,23 @@ ReadProcessMemory
 Write dump file. Attacker now downloads lsass.dmp file.
 
 
-`EventID: 4688  
-NewProcessName: C:\Tools\procdump.exe  
-ParentProcessName: C:\Windows\System32\cmd.exe  
-CommandLine: procdump -ma lsass.exe lsass.dmp  
-User: CORP\john.doe  `
+`EventID: 4688     
+NewProcessName: C:\Tools\procdump.exe     
+ParentProcessName: C:\Windows\System32\cmd.exe      
+CommandLine: procdump -ma lsass.exe lsass.dmp    
+User: CORP\john.doe    `
 
-`EventID: 1  
-Image: C:\Tools\procdump.exe  
-CommandLine: procdump -ma lsass.exe lsass.dmp  
-ParentImage: cmd.exe  
-User: CORP\john.doe  `
+`EventID: 1    
+Image: C:\Tools\procdump.exe    
+CommandLine: procdump -ma lsass.exe lsass.dmp    
+ParentImage: cmd.exe    
+User: CORP\john.doe    `
 
 **Most Critical**
-`EventID: 10  
-SourceImage: C:\Tools\procdump.exe  
-TargetImage: C:\Windows\System32\lsass.exe  
-GrantedAccess: 0x1fffff  `
+`EventID: 10    
+SourceImage: C:\Tools\procdump.exe    
+TargetImage: C:\Windows\System32\lsass.exe    
+GrantedAccess: 0x1fffff    `
 
 GrantedAccess Suspicious Values: 0x1fffff, 0x1010, 0x143a
  
