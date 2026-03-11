@@ -42,6 +42,32 @@ Abnormal Flows:
 * Very long commands, encoded with base64, hidden windows.
 * Connecting to a new or sus domain to download malware or payloads.
 
-Example:  powershell.exe -nop -w hidden -enc SQBmACgATgBlAHcALQBPAGIAagBl
+**Example 1 :  powershell.exe -nop -w hidden -enc SQBmACgATgBlAHcALQBPAGIAagBl**
+ -nop - no profile, -w hidden - hidden window, -enc - encoded instructions
+
+**Example 2: **
+
+**Event 4688:**
+
+NewProcessName: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ParentProcessName: C:\Program Files\Microsoft Office\root\Office16\winword.exe
+CommandLine: powershell -nop -w hidden -enc SQBFAFgA
+User: CORP\john.doe
+
+**Sysmon 1:**
+
+Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+CommandLine: powershell -nop -w hidden -enc SQBFAFgA
+ParentImage: C:\Program Files\Microsoft Office\root\Office16\winword.exe
+IntegrityLevel: Medium
+User: CORP\john.doe
+Hashes: SHA256=...
+   
+
+## **Detection:**
+
+  The detection for this will be behavioral as in we > monitor for abnormal behavior of PowerShell.
+
+ 
 
 
