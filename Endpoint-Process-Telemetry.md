@@ -1,6 +1,4 @@
 
-***
-***
 
 # **Foundation:**
 
@@ -16,6 +14,13 @@ When a program is run in Windows, a process object is created.
 | Integrity Level | privilege|
 | Image | Path of the binary or executable |
 | Hash, Signature | hash and its trust(yes or no)|
+
+The activity can be segregated into the following:
+* Process
+* Network
+* File
+* Registry
+* Authentication
 
 # **What the logs and normal look like? - Events**
 
