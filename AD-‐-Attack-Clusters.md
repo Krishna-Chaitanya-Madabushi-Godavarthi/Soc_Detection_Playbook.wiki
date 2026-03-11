@@ -66,7 +66,7 @@ Hashes: SHA256=...
 
 ## **Detection:**
 
-  The detection for this will be behavioral as in we > monitor for abnormal behavior of PowerShell.
+  The detection for this will be behavioral as in we  `monitor for abnormal behavior of PowerShell`.
 
  
 
