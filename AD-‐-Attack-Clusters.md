@@ -68,6 +68,48 @@ Hashes: SHA256=...
 
   The detection for this will be behavioral as in we  `monitor for abnormal behavior of PowerShell`.
 
+
+### **Abnormal Process lineage and encoded**
+
+index = ED | where NewProcessName = "powershell.exe" and ParentProcessName in ( "winword.exe", "outlook.exe", "wmic.exe")
+
+index = ED | where NewProcessName = "powershell.exe" and ParentProcessName in ( "winword.exe", "outlook.exe","wmic.exe") and match(CommandLine,"*-enc*")
+
+### ** Payload Download **
+
+index = ED | where NewProcessName = "powershell.exe" and ( like(CommandLine,"*DownloadString*") or like(CommandLine,"*Web-request*") )
+
+## **Prevention**
+
+* Monitor and log PowerShell code, with transcription (Command History).
+* Provide powershell access to only admins and block others.
+* Allow only allowed scripts to run - whitelisting.
+
+## **Mitigation**
+
+*First contain by isolating host.
+* Kill Process tree.
+* Check for lateral movement and persistence attempts.
+* Eradicate and verify whether any trace is left.
+* Verify if other systems are uncompromised.
+
+
+## **Impact**
+
+PowerShell
+   ↓
+Payload download
+   ↓
+Credential dump
+   ↓
+Lateral movement
+   ↓
+Domain compromise
+   ↓
+Ransomware
+
+ 
+
  
 
 
