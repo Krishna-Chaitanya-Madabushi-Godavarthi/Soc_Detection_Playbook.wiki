@@ -1,3 +1,7 @@
+
+***
+***
+
 # **Foundation:**
 
 When a program is run in Windows, a process object is created.
@@ -17,16 +21,16 @@ When a program is run in Windows, a process object is created.
 
 ## **1. Event ID 4688 - Process Creation**
 
-EventID: 4688
-New Process Name: C:\Windows\System32\cmd.exe
-Creator Process Name: C:\Windows\System32\explorer.exe
-Command Line: cmd.exe /c whoami
-SubjectUserName: john.doe
-SubjectDomainName: CORP
-LogonID: 0x4a123
-ProcessId: 0x3e4
-ParentProcessId: 0x1c20
-TokenElevationType: TokenElevationTypeDefault
+> EventID: 4688
+> New Process Name: C:\Windows\System32\cmd.exe
+> Creator Process Name: C:\Windows\System32\explorer.exe
+> Command Line: cmd.exe /c whoami
+> SubjectUserName: john.doe
+> SubjectDomainName: CORP
+> LogonID: 0x4a123
+> ProcessId: 0x3e4
+> ParentProcessId: 0x1c20
+> TokenElevationType: TokenElevationTypeDefault
 
 ### **Normal patterns**
 
