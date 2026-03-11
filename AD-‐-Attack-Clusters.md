@@ -15,7 +15,7 @@ The main reason these are prevalent is that they're
 * Trusted and signed by Microsoft.
 * Can pass as legitimate normal processes.
 
-# **Technique 1:**
+# **Techniques:**
 
 ## **Powershell execution**
 
