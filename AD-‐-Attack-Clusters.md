@@ -99,6 +99,53 @@ index = ED | where NewProcessName = "powershell.exe" and ( like(CommandLine,"*Do
 PowerShell -> Payload download -> Credential dump -> Lateral movement -> Domain compromise -> Ransomware  
 
  
+## **Credential Dumping — LSASS Memory Theft**
+
+LSASS = Local Security Authority Subsystem Service. Credentials are a very critical elements which are sought out for in attacks. These credentials live in the LSASS memory.
+
+`It is the most critical process in Windows:
+
+* Authentication : Validates logins
+* Credential Storage : Stores Creds
+* Kerberos Ticket Management: Domain Auth.
+* Token creation for assigning user privileges and security policy enforcement.`
+
+|  Type |  Attacks |
+| ----- | ----- |
+| Kerberos | pass the ticket - to access services |
+| NTLM Hashes | Pass the hash - decode offline- easier to crack due to use of RC4 cipher |
+| Plain text | direct Login |
+| Cached domain credentials | lateral movement |
+| DPAPI keys | decrypt secrets|
+
+### **Modules**
+
+Goldmine for attackers.
+
+| Module | Purpose |
+| -------| ------- |
+| MSV1_0 | NTLM |
+| Kerberos | Domain Auth |
+| Wdigest | Plain text cred caching |
+
+### **Backend Processes**
+
+`Login attempt -> WinLogon -> LSASS -> Auth pacakge -> Cred Stored in LSASS memory. `
+
+### **Vulnerability being abused**
+
+**Technically:**
+
+Any process with sufficient privileges can read another process's memory with Windows API:
+*OpenProcess()
+*ReadProcessMemory()
+
+If attacker has Administrator or SYSTEM privileges, they can open LSASS: OpenProcess(lsass), ReadProcessMemory(lsass), Then extract credentials. 
+
+
+
+
+
 
  
 
