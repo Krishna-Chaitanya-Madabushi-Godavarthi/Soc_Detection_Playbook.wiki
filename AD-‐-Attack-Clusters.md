@@ -45,7 +45,7 @@ Abnormal Flows:
 **Example 1 :  powershell.exe -nop -w hidden -enc SQBmACgATgBlAHcALQBPAGIAagBl**
  -nop - no profile, -w hidden - hidden window, -enc - encoded instructions
 
-**Example 2: **
+**Example 2:**
 
 **Event 4688:**
 
@@ -75,7 +75,7 @@ index = ED | where NewProcessName = "powershell.exe" and ParentProcessName in ( 
 
 index = ED | where NewProcessName = "powershell.exe" and ParentProcessName in ( "winword.exe", "outlook.exe","wmic.exe") and match(CommandLine,"*-enc*")
 
-### ** Payload Download **
+### **Payload Download**
 
 index = ED | where NewProcessName = "powershell.exe" and ( like(CommandLine,"*DownloadString*") or like(CommandLine,"*Web-request*") )
 
