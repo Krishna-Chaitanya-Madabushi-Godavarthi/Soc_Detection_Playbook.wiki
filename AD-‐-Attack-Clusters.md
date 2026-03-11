@@ -194,4 +194,26 @@ GrantedAccess: 0x1fffff    `
 GrantedAccess Suspicious Values: 0x1fffff, 0x1010, 0x143a
  
 
+### **Detection:**
+
+1.  Target process = LSASS.exe and source not in known i.e winlogon, lsass, taskmgr. 
+2. Target process = LSASS.exe and source in procdump, mimikatz, rundll32.exe. 
+3. Command line has lssass, with unknown source or has minidump through rundll32.exe.
+4. Powershell dump through mimikatz: commandline ="sekurlsa". 
+5. Check for readprocess(lsass).
+
+### **Prevention** 
+
+1. Block any untrusted process accessing through EDR.
+2. Use virtual secure mode with LSASS.
+
+### **Mitigation**
+
+1. Contain -> isolate.
+2. Identify and reset credentials which were compromised.
+3. Revoke any current login sessions and kerberos tickets.
+4. check lateral movement and persistence mechanisms.
+
+
+
 
