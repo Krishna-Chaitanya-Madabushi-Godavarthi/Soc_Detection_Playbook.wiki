@@ -140,8 +140,49 @@ Any process with sufficient privileges can read another process's memory with Wi
 * OpenProcess()
 * ReadProcessMemory()
 
-` If attacker has Administrator or SYSTEM privileges, they can open LSASS: OpenProcess(lsass), ReadProcessMemory(lsass), Then extract credentials. `
+` If attacker has Administrator or SYSTEM privileges, they can open LSASS: OpenProcess(lsass), ReadProcessMemory(lsass), Then extract credentials.`
 
+### **Attack Flow**
+
+` Initial Access -> initial Priv escalation -> LSASS Dumping -> Lateral Movement -> Domain Compromise. `
+
+Mimikatz is the most famous tool used while ProcDump is a Microsoft debugging tool used to dump credentials.
+
+### **Normal Flow**
+
+* LSASS.exe calls itself.
+* winlogon.exe, services.exe -> LSASS.exe - common 
+* Taskmgr.exe -> LSASS.exe - sometimes
+
+Most normal applications don't touch LSASS.
+
+### **Abnormal Flow** 
+
+* wmic.exe, powershell.exe, mimikatz, rundll32.exe, procdump.exe -> LSASS.exe - not normal.
+
+### **Examples:**
+
+1. procdump -ma lsass.exe lsass.dmp 
+
+ProcDump
+   ->
+OpenProcess(lsass)
+   ->
+ReadProcessMemory
+   ->
+Write dump file. Attacker now downloads lsass.dmp file.
+
+|  Windows Event | Sysmon |
+|----------| ----------|
+| EventID: 4688
+NewProcessName: C:\Tools\procdump.exe
+ParentProcessName: C:\Windows\System32\cmd.exe
+CommandLine: procdump -ma lsass.exe lsass.dmp
+User: CORP\john.doe| EventID: 1
+Image: C:\Tools\procdump.exe
+CommandLine: procdump -ma lsass.exe lsass.dmp
+ParentImage: cmd.exe
+User: CORP\john.doe
 
 
 
