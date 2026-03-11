@@ -96,17 +96,17 @@ index = ED | where NewProcessName = "powershell.exe" and ( like(CommandLine,"*Do
 
 ## **Impact**
 
-PowerShell
+PowerShell  
    ↓
-Payload download
+Payload download   
    ↓
-Credential dump
+Credential dump  
    ↓
-Lateral movement
+Lateral movement  
    ↓
-Domain compromise
+Domain compromise  
    ↓
-Ransomware
+Ransomware  
 
  
 
