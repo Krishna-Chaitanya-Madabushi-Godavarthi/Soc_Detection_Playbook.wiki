@@ -202,6 +202,8 @@ GrantedAccess Suspicious Values: 0x1fffff, 0x1010, 0x143a
 4. Powershell dump through mimikatz: commandline ="sekurlsa". 
 5. Check for readprocess(lsass).
 
+`source="Powershell_logs.txt" host="windows" sourcetype="kv_noLm" EventID=10 | where SourceImage IN ("rundll32.exe", "procdump.exe","powershell.exe","wmic.exe") and TargetImage = "lsass.exe" and GrantedAccess in ("0x1fffff","0x143a")`
+
 ### **Prevention** 
 
 1. Block any untrusted process accessing through EDR.
