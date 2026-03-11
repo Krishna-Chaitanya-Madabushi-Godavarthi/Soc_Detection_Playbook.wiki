@@ -137,10 +137,10 @@ Goldmine for attackers.
 **Technically:**
 
 Any process with sufficient privileges can read another process's memory with Windows API:
-*OpenProcess()
-*ReadProcessMemory()
+* OpenProcess()
+* ReadProcessMemory()
 
-If attacker has Administrator or SYSTEM privileges, they can open LSASS: OpenProcess(lsass), ReadProcessMemory(lsass), Then extract credentials. 
+` If attacker has Administrator or SYSTEM privileges, they can open LSASS: OpenProcess(lsass), ReadProcessMemory(lsass), Then extract credentials. `
 
 
 
