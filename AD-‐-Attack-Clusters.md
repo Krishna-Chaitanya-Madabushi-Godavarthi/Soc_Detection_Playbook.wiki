@@ -235,5 +235,34 @@ Executes update.exe
 
 `Example: HKCU\Software\Microsoft\Windows\CurrentVersion\Run Updater = C:\Users\john\AppData\Roaming\update.exe`.
 
+### *Attack Flows:*
 
+Mostly done by Powershell: reg add HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v updater /t REG_SZ /d "C:\Users\john\AppData\Roaming\update.exe.
 
+### *Logs to Monitor:*
+
+EventID: 4688  
+Image: reg.exe  
+CommandLine: reg add HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v updater /d C:\Users\john\AppData\Roaming\update.exe  
+ParentProcess: powershell.exe  
+User: john  
+
+EventID: 13  
+EventType: SetValue  
+TargetObject: HKCU\Software\Microsoft\Windows\CurrentVersion\Run\Updater  
+Details: C:\Users\john\AppData\Roaming\update.exe  
+Image: powershell.exe  
+
+### *Abnormal Flows:*
+
+|  Indicator | Purpose |
+| -----| ---- |
+|   AppData execution |  common malware location |
+|   Powershell + unknown Executables |  Persistance | 
+
+`HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+    svchost = C:\Users\john\AppData\Roaming\svchost.exe`
+
+### *Detection:*
+
+1. 
