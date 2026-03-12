@@ -228,9 +228,9 @@ Windows automatically runs programs stored in certain registry keys:
 * HKLM\Software\Microsoft\Windows\CurrentVersion\RunOnce
 
 User logs in  
-     ↓  
+             ↓  
 Windows checks Run keys  
-     ↓  
+             ↓  
 Executes update.exe  
 
 `Example: HKCU\Software\Microsoft\Windows\CurrentVersion\Run Updater = C:\Users\john\AppData\Roaming\update.exe`.
