@@ -265,4 +265,30 @@ Image: powershell.exe
 
 ### *Detection:*
 
-1. 
+1. Sysmon 13: `source="sysmon_13.txt" host="Windows" sourcetype="kv_noLm" EventID=13 TargetObject="*CurrentVersion\\Run*"| where Image IN ("cmd.exe","powershell.exe") and match(Details,"AppData") | stats count values(Details) as App_Path  by Machine` .
+
+2. Similarly 4688 -> filter with Image, parent process and Command Line, User. 
+
+### *Prevention*
+
+1. Enable App whitelisting - only certain apps can be installed.
+2. Always monitor registry key changes.
+3. Limit access to registry key in workstations.
+
+### *Mitigation*
+
+1. Isolate and contain.
+2. Identify source of compromise, eradicate executable and remove registry entry.
+3. Perform malware analysis of the executable and look for lateral movement/privilege escalation.
+4. If phishing, look for other compromised accounts, reset credentials and revoke credentials.
+
+### *Impact*
+
+`System cleaned
+   ->
+User logs in
+   ->
+Malware re-executes
+   ->
+Attacker regains access`
+ 
