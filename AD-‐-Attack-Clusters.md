@@ -216,6 +216,24 @@ GrantedAccess Suspicious Values: 0x1fffff, 0x1010, 0x143a
 3. Revoke any current login sessions and kerberos tickets.
 4. check lateral movement and persistence mechanisms.
 
+## **Persistence Mechanism - Registry Run Keys**
+
+The attacker ensures they can come back later, `even if the machine reboots or the session ends`.
+
+Windows automatically runs programs stored in certain registry keys:
+
+* HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+* HKLM\Software\Microsoft\Windows\CurrentVersion\Run
+* HKCU\Software\Microsoft\Windows\CurrentVersion\RunOnce
+* HKLM\Software\Microsoft\Windows\CurrentVersion\RunOnce
+
+User logs in  
+     ↓  
+Windows checks Run keys  
+     ↓  
+Executes update.exe  
+
+`Example: HKCU\Software\Microsoft\Windows\CurrentVersion\Run Updater = C:\Users\john\AppData\Roaming\update.exe`.
 
 
 
