@@ -292,3 +292,45 @@ Malware re-executes
    ->
 Attacker regains access`
  
+## *Scheduled Task Abuse*
+
+Scheduled task is inherently trusted by windows, and it is stealthy, reliable. 
+
+### *Vulnerability being abused*
+
+ * It is built in and trusted by windows. It can hide behind legitimate processes.
+ * Runs with High Privileges, they can be run as `Admin, SYSTEM, Svc Accounts`.
+
+### *Attack Flows*
+
+ Attacks include creating tasks either using `sctask.exe` or through `PowerShell, WMI, COM Objects` . 
+
+ * schtasks /create /sc minute /mo 5 /tn updater /tr "powershell.exe -enc <payload>", the task runs every 5 mins forever until we delete it, even after reboot.
+
+### *Normal Flow*
+
+* Parent process : msiexec.exe
+* Command path: Program files through installations or created by installer.
+* no encoded and temp dir execution.
+
+### *Abnormal Path*
+
+* cmd.exe -> sctasks.exe - Manual Execution.
+* powershell.exe -> sctasks.exe - Malware.
+* Runs from Appdata, Temp, ProgramData - Malware.
+* Runs with SYSTEM - Privilege Escalation.
+
+### *Logs to Monitor*
+
+EventID:4698  
+TaskName: \Updater  
+Author: CORP\jdoe  
+TaskContent:  
+<Exec>  
+Command: powershell.exe  
+Arguments: -enc SQBFAFgA  
+</Exec>  
+
+* Sysmon 1, Event ID 4688 : Process creation
+* Sysmon 11: File creation or process access
+* Sysmon 13: Registry changes
