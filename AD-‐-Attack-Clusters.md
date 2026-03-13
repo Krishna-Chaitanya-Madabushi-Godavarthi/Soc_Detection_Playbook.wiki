@@ -334,3 +334,40 @@ Arguments: -enc SQBFAFgA
 * Sysmon 1, Event ID 4688 : Process creation
 * Sysmon 11: File creation or process access
 * Sysmon 13: Registry changes
+
+### *Detection*
+
+1. Sysmon 1 ,4688: 
+* Check target=sctask and source = powershell or cmd - suspicious processes
+* Check suspicious process and if powershell command has `-enc`.
+* Persistence means installing or running a process over and over, so like registry where AppData is suspicious, check for suspicious file paths like Appdata, ProgramData, Temp etc.
+* Time : \sc minute /mo minutes -> high frequency.
+
+2. Most scheduled tasks hide behind legitimate looking or named like Updater, WindowsHealth etc , so focus more on behaviour based.
+
+One bonus example:
+
+` source="scheduled_tasks_synthetic_logs.txt" host="winsc" sourcetype="scheduled_tasks_updated" CommandLine = "*/tr powershell -enc*" 
+| stats  dc(CommandLine) as command_count values(CommandLine) as commands by User Uhost
+| eventstats avg(command_count) as average_count stdev(command_count) as sdev_command 
+| eval anamoly=if(command_count> average_count+sdev_command*2,1,0)
+| where anamoly=1 `
+
+### *Prevention*
+
+Initial Access
+      ->
+Credential Dump
+      ->
+Privilege escalation
+      ->
+sctasks persistence
+      ->
+payload executed every reboot
+
+
+* Monitor Task Creation.
+* limit scheduled tasks to svc accounts or admins.
+* Do not give SYSTEM privileges unnecessarily.
+ 
+
