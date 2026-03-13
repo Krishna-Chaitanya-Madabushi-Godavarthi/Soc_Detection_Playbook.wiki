@@ -340,7 +340,7 @@ Arguments: -enc SQBFAFgA
 1. Sysmon 1 ,4688: 
 * Check target=sctask and source = powershell or cmd - suspicious processes
 * Check suspicious process and if powershell command has `-enc`.
-* Persistence means installing or running a process over and over, so like registry where AppData is suspicious, check for suspicious file paths like Appdata, ProgramData, Temp etc.
+* Persistence means installing or running a process over and over, so like registry where AppData is suspicious, check for suspicious file paths like Appdata, ProgramData, public,Temp etc.
 * Time : \sc minute /mo minutes -> high frequency.
 
 2. Most scheduled tasks hide behind legitimate looking or named like Updater, WindowsHealth etc , so focus more on behaviour based.
