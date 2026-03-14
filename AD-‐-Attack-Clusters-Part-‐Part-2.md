@@ -71,3 +71,35 @@ Consumer: ExecutePayload
 1. Event consumer has encoded powershell commands or consumer is rundll32, powershell, cmd / other than normal which is enterprise or monitoring tools.
 2. Normal users triggering it.
 3. Path - Appdata, Public, ProgramData, Temp.
+
+
+## *Detection*
+
+1. EventID=19 OR EventID=20 OR EventID=21  
+| stats count by host User  
+| where User!="SYSTEM"   
+
+EventID=19 OR EventID=20 OR EventID=21  
+| stats values(EventID) as events  
+| where User!="SYSTEM"  and  mvcount(events) = 3
+
+ 
+ A new WMI created by someone who is not system, admin etc, add list of legitimate users and then flag others.
+
+2. source="wmi_persistence_synthetic_logs.txt" host="wmiad" sourcetype="WMI_Logs"
+
+| stats values(eval(if(EventID=19,Query,null()))) as Query
+        values(eval(if(EventID=20,Cmd,null()))) as Cmd
+        values(eval(if(EventID=21,WMIfilter,null()))) as Filter
+        values(eval(if(EventID=21,Consumer,null()))) as Consumer
+        values(User) as User
+        by Uhost
+
+| eval suspicious_command=mvfilter(match(Cmd,"(powershell.*(-enc|-nop|-w hidden)|cmd.exe|mshta|rundll32|AppData|Temp|Public)"))
+
+| eval suspicious_user=if(User!="SYSTEM" AND User!="NT AUTHORITY\\SYSTEM",1,0)
+
+| where mvcount(Query)>0 AND mvcount(Filter)>0 AND mvcount(Consumer)>0
+| where mvcount(suspicious_command)>0 OR suspicious_user=1
+
+Track across multiple events instead of just one as it takes all 3 events to finish persistence.
