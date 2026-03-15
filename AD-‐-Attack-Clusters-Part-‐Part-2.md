@@ -178,3 +178,20 @@ So msedge.exe will load the DLL when it runs automatically.
 1. Unsigned DLL.
 1. Loaded by high-privilege processes (SYSTEM services, LSASS-adjacent, etc.).
 
+## **Logs**
+
+**Sysmon 7 : Module Load**
+
+EventID: 7  
+Image: C:\Windows\System32\notepad.exe  
+LoadedModule: C:\Users\Public\evil.dll  
+Hashes: MD5=xxx; SHA256=xxx  
+
+Parent process maybe Normal but Loaded Module is unexpected. DLL based attacks rely mostly on Sysmon event 7.
+
+## *Detection*
+
+1. Look for unsigned DLLs, Suspicious Paths, especially sensitive Modules like services.exe, explorer.exe, winlogon.exe.
+
+
+
