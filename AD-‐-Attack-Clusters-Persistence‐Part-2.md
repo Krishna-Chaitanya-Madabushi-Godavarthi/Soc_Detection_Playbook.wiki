@@ -193,7 +193,19 @@ Parent process maybe Normal but Loaded Module is unexpected. DLL based attacks r
 
 1. Look for unsigned DLLs, Suspicious Paths, especially sensitive Modules like services.exe, explorer.exe, winlogon.exe.
 
-source="dll_hijack_synthetic_logs.txt" host="DLL" sourcetype="DLL_logs" | where match(LoadedImage,"(AppData|Public|Temp|ProgramData)")  | stats   dc(LoadedImage) as DLL_count values(LoadedImage) as Loaded_Modules values(ExecImage) as Images by User Host | eval is_High_privileges=if(match(Images,"(services.exe|explorer.exe|Winlogon.exe)"),1,0) | where is_High_privileges=1 
+source="dll_hijack_synthetic_logs.txt" host="DLL" sourcetype="DLL_logs"
+
+| where match(LoadedImage,"(AppData|Public|Temp|ProgramData)")
+
+| stats dc(LoadedImage) as DLL_count
+        values(LoadedImage) as Loaded_Modules
+        values(ExecImage) as Images
+        values(User) as User
+        by Host
+
+| eval high_risk_process=if(match(mvjoin(Images," "),"services.exe|svchost.exe|winlogon.exe|lsass.exe"),1,0)
+
+| where high_risk_process=1
 
 
 
