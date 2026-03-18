@@ -26,7 +26,7 @@ It is mostly a privilege misuse than a vulnerability. The service account impers
 
 So, Any service creating an interactive shell is suspicious and should be monitored.
 
-## "Suspicious behaviour or Attack Flow"
+## *Suspicious behaviour or Attack Flow*
 
 Low privilege process/service accounts spawns a command shell and gets NT Authorithy/SYSTEM access.
 
@@ -45,7 +45,7 @@ Sysmon Event 17/18 Named pipe creation
 4672  Special privileges assigned
 4688  Process creation
 
-## **Attack Chain*
+## *Attack Chain*
 
 ### *Initial Foothold*
 
@@ -63,9 +63,9 @@ Image=C:\Windows\System32\whoami.exe
 CommandLine="whoami"  
 ProcessGuid={C2}  
 
-`First red flag:
+` First red flag:
 
-web server spawning cmd`
+web server spawning cmd `
 
 ### *Tool Dropped*
 
