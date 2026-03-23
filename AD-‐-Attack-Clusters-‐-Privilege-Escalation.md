@@ -206,4 +206,4 @@ Instead of:
 
 We now have:
 
-`Open privileged process -> steal token -> spawn new process -> Runs as Admin or System`
+`Open privileged process  (Often with SYSTEM or Admin)-> steal token -> spawn new process -> Runs as Admin or System`
