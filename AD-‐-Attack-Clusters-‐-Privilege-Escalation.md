@@ -194,3 +194,16 @@ by host ProcessGuid
 | where mvcount(stages) >= 3  
 
 8. Senior detection engineers also deploy separate smaller detections, each covering one stage. Each alert has low-medium severity, but when they happen on the same host within minutes, they escalate.
+
+
+# *Process Token Theft*
+
+Unlike `printspoofer` which tricks another service to give elevated privileges (Tokens) to a user, this attack focuses purely on stealing a token from another process. 
+
+Instead of:
+
+`Trick SYSTEM -> get Token`
+
+We now have:
+
+`Open privileged process -> steal token -> spawn new process -> Runs as Admin or System`
